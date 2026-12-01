@@ -9,6 +9,8 @@ import { fileURLToPath } from 'node:url';
 
 export const CHECK_VERSION = 'public-1';
 export const MANIFEST = 'public-release.json';
+// The vendored check files quote the signal phrases themselves, so they are not scanned for them.
+export const VENDORED = ['scripts/public-release-check.mjs', 'scripts/secret_guard.py'];
 const SPDX = /^[A-Za-z0-9.+-]+$/;
 const LICENCE_FILES = ['LICENSE', 'LICENSE.md', 'LICENSE.txt', 'LICENCE', 'LICENCE.md', 'COPYING'];
 const LICENCE_TEXT = {
@@ -138,7 +140,7 @@ function ci(root) {
     try { text = read(file); } catch { continue; }
     if (text.includes('\0')) continue;
     if (isLfsPointer(text)) problems.push(`${file}: Git LFS content is not checked; keep it out of public repos`);
-    signals.push(...signalsFor(file, text));
+    if (!VENDORED.includes(file)) signals.push(...signalsFor(file, text));
   }
   const guard = join(root, 'scripts', 'secret_guard.py');
   if (!existsSync(guard)) problems.push('scripts/secret_guard.py is missing');
