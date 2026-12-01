@@ -1,0 +1,5 @@
+# The public GitHub check files stay out of the plugin ZIP that build-zip.sh makes with git archive.
+public-release.json export-ignore
+.gitattributes export-ignore
+.github export-ignore
+scripts export-ignore

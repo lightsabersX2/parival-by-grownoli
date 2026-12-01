@@ -1,0 +1,20 @@
+# Public GitHub after-check, from ~/.agents/src/release-integrity/public-release.yml (rules: PUBLIC.md there).
+# Copy to .github/workflows/public-release.yml together with scripts/public-release-check.mjs and scripts/secret_guard.py.
+# It runs after content is already on GitHub, so it reports; the gate itself is the pre-push hook and Adam's approval.
+name: public-release
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Fetch every branch and tag
+        run: git fetch --quiet --tags origin '+refs/heads/*:refs/remotes/origin/*'
+      - name: Origin, licence, review signals and a secret scan of the whole history
+        run: node scripts/public-release-check.mjs

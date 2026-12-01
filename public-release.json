@@ -1,0 +1,30 @@
+{
+  "repo": "lightsabersX2/parival-by-grownoli",
+  "licence": "Apache-2.0",
+  "notices": "THIRD_PARTY_NOTICES.md",
+  "origins": [
+    {
+      "paths": [".claude-plugin/*.json", ".gitignore", ".gitattributes", "LICENSE", "NOTICE", "README.md", "THIRD_PARTY_NOTICES.md", "TRADEMARKS.md", "build-zip.sh", "public-release.json", "page-src/**", "skills/*/SKILL.md", "skills/*/references/*.md", "skills/*/scripts/*", "skills/local-page/app/index.html", "skills/local-page/app/favicon.svg", "skills/local-page/app/theme.js", "tests/*", "scripts/*", ".github/workflows/*"],
+      "origin": "own"
+    },
+    {
+      "paths": ["skills/local-page/app/assets/index-*.js", "skills/local-page/app/assets/index-*.css"],
+      "origin": "own",
+      "note": "Vite build of page-src; the libraries bundled into it are listed with their licences in THIRD_PARTY_NOTICES.md."
+    },
+    {
+      "paths": ["skills/local-page/app/assets/bricolage-grotesque-*.woff", "skills/local-page/app/assets/bricolage-grotesque-*.woff2"],
+      "origin": "third-party",
+      "name": "Bricolage Grotesque",
+      "licence": "OFL-1.1",
+      "source": "https://github.com/ateliertriay/bricolage"
+    },
+    {
+      "paths": ["skills/local-page/app/assets/dm-sans-*.woff", "skills/local-page/app/assets/dm-sans-*.woff2"],
+      "origin": "third-party",
+      "name": "DM Sans",
+      "licence": "OFL-1.1",
+      "source": "https://github.com/googlefonts/dm-fonts"
+    }
+  ]
+}
