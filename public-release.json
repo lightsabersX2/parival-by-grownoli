@@ -32,13 +32,37 @@
     {
       "paths": [
         "skills/local-page/app/assets/index-*.js",
-        "skills/local-page/app/assets/index-*.css",
-        "skills/local-page/app/assets/dompurify-*.js",
-        "skills/local-page/app/assets/marked-*.js",
-        "skills/local-page/app/assets/vue-*.js"
+        "skills/local-page/app/assets/index-*.css"
       ],
       "origin": "own",
       "note": "Vite build of page-src; the libraries bundled into it are listed with their licences in THIRD_PARTY_NOTICES.md."
+    },
+    {
+      "paths": [
+        "skills/local-page/app/assets/dompurify-*.js"
+      ],
+      "origin": "third-party",
+      "name": "DOMPurify",
+      "licence": "Apache-2.0",
+      "source": "https://github.com/cure53/DOMPurify"
+    },
+    {
+      "paths": [
+        "skills/local-page/app/assets/marked-*.js"
+      ],
+      "origin": "third-party",
+      "name": "marked",
+      "licence": "MIT",
+      "source": "https://github.com/markedjs/marked"
+    },
+    {
+      "paths": [
+        "skills/local-page/app/assets/vue-*.js"
+      ],
+      "origin": "third-party",
+      "name": "Vue",
+      "licence": "MIT",
+      "source": "https://github.com/vuejs/core"
     },
     {
       "paths": [
