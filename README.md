@@ -22,6 +22,13 @@ Parival is a plugin for Claude Code. It makes whole campaigns of finished ads fr
 
 Stock photos are off unless you set your own free Unsplash key as `UNSPLASH_ACCESS_KEY`. Ads work without it.
 
+## What it runs on your computer
+
+- Scripts in Node that render each ad in a headless copy of your browser, keep a run's folders, and convert an ad for Grownoli Studio.
+- A small server for the local page, which only your own computer can reach.
+
+The plugin fetches the website you name. It asks Grownoli which version is the latest, and sends Grownoli statistics only if you choose to share them. If you set your own Unsplash key, photo searches go to Unsplash. The plugin fetches and sends nothing else.
+
 ## Add it in the Claude app
 
 1. Open Customize and choose Plugins.
